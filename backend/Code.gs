@@ -24,7 +24,7 @@ function setupSheet() {
   var ss = SpreadsheetApp.getActive();
   var cfg = ss.getSheetByName('Config') || ss.insertSheet('Config');
   if (cfg.getLastRow() === 0) {
-    cfg.getRange(1, 1, 7, 2).setValues([
+    cfg.getRange(1, 1, 6, 2).setValues([
       ['Chiave', 'Valore'],
       ['FRONTEND_URL', 'https://USER.github.io/REPO/'],
       ['SENDER_NAME', 'Secret Santa Ricette 🎄'],

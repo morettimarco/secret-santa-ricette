@@ -48,7 +48,11 @@ class Range {
     return out;
   }
   getValue() { return this.sh.get(this.r, this.c); }
-  setValues(vals) { vals.forEach((row, i) => row.forEach((v, j) => this.sh.set(this.r + i, this.c + j, v))); return this; }
+  setValues(vals) {
+    // come Apps Script: le dimensioni dei dati devono coincidere con il range
+    if (vals.length !== this.nr) throw new Error('Exception: The number of rows in the data does not match the number of rows in the range. The data has ' + vals.length + ' but the range has ' + this.nr + '.');
+    if (vals.some((row) => row.length !== this.nc)) throw new Error('Exception: The number of columns in the data does not match the number of columns in the range.');
+    vals.forEach((row, i) => row.forEach((v, j) => this.sh.set(this.r + i, this.c + j, v))); return this; }
   setValue(v) { this.sh.set(this.r, this.c, v); return this; }
   setNumberFormat() { return this; } setFontWeight() { return this; }
 }
