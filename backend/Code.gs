@@ -27,7 +27,7 @@ function setupSheet() {
     cfg.getRange(1, 1, 6, 2).setValues([
       ['Chiave', 'Valore'],
       ['FRONTEND_URL', 'https://USER.github.io/REPO/'],
-      ['SENDER_NAME', 'Secret Santa Ricette 🎄'],
+      ['SENDER_NAME', 'Secret Santa Ricette'],
       ['SENDER_ALIAS', ''],
       ['DELIVERY_DATE', '2026-12-25 09:00'],
       ['CURRENT_PHASE', 0]
@@ -95,10 +95,11 @@ function parseDate_(v) {
   return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)); // fuso dello script
 }
 function sendMail_(cfg, to, subject, innerHtml) {
-  var html = '<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;background:#FBF5E9;border:1px solid #E3D3AE;border-radius:12px;overflow:hidden">' +
-    '<div style="background:#1F4D3A;color:#FBF5E9;padding:16px 24px;font-weight:bold">🎄 Secret Santa Ricette</div>' +
+  var html = '<meta charset="utf-8">' +
+    '<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;background:#FBF5E9;border:1px solid #E3D3AE;border-radius:12px;overflow:hidden">' +
+    '<div style="background:#1F4D3A;color:#FBF5E9;padding:16px 24px;font-weight:bold">Secret Santa Ricette</div>' +
     '<div style="padding:24px;color:#2B1A17;line-height:1.5">' + innerHtml + '</div></div>';
-  var opts = { name: cfg.SENDER_NAME || 'Secret Santa Ricette 🎄', htmlBody: html };
+  var opts = { name: cfg.SENDER_NAME || 'Secret Santa Ricette', htmlBody: html };
   if (cfg.SENDER_ALIAS) opts.from = cfg.SENDER_ALIAS;
   try { GmailApp.sendEmail(to, subject, 'Apri questa email in un client che supporta HTML.', opts); }
   catch (e) { // alias non valido: ripiego senza from
@@ -235,7 +236,7 @@ function inviaRegali_() {
     if (isTrue_(p.Regalo_Inviato) || !p.Token_Regalo) return;
     var html = '<h2 style="color:#7A1F2B;margin-top:0">Buon Natale, ' + esc_(p.Nome) + '!</h2>' +
       '<p>Qualcuno ha scritto una ricetta solo per te. Vuoi scartarla?</p>' + btn_(link_(cfg, 'regalo', p.Token_Regalo), 'Scarta il regalo');
-    if (trySend_(cfg, p, 'Hai un regalo di Natale! 🎁', html, fails)) { writeFields_(p._row, { Regalo_Inviato: true }); n++; }
+    if (trySend_(cfg, p, 'Hai un regalo di Natale!', html, fails)) { writeFields_(p._row, { Regalo_Inviato: true }); n++; }
   });
   return { n: n, fails: fails };
 }

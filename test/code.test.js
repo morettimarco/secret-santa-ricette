@@ -76,7 +76,7 @@ test('email: testo escapato e alias con ripiego', () => {
   assert.ok(env.outbox[0].html.includes('&lt;b&gt;Eva&lt;/b&gt;'));
   assert.ok(!env.outbox[0].html.includes('<b>Eva</b>'));
   assert.equal(env.outbox[0].from, undefined, 'ripiego senza from');
-  assert.equal(env.outbox[0].name, 'Secret Santa Ricette 🎄');
+  assert.equal(env.outbox[0].name, 'Secret Santa Ricette');
 });
 
 test('derangement: nessun punto fisso, biiezione, ciclo unico (n=2..15, 500 prove)', () => {
