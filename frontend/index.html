@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa Ricette</title>
+<meta name="theme-color" content="#1F4D3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231F4D3A'/%3E%3Cpath d='M12 4v16M5.1 8l13.8 8M5.1 16L18.9 8' stroke='%23E3BE6A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E3BE6A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg><span>Secret Santa Ricette</span></header>
+<main>
+  <section id="v-loading" class="view"><div class="spinner" role="status" aria-label="Caricamento"></div></section>
+
+  <section id="v-error" class="view center" hidden>
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#7A1F2B" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+    <h1 id="err-title">Link non valido o scaduto.</h1>
+    <p id="err-msg">Controlla di aver aperto il link dell'email per intero.</p>
+    <p class="small">Se il problema resta, scrivi a chi organizza.</p>
+  </section>
+
+  <section id="v-countdown" class="view center" hidden>
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#7A1F2B" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <h1>Il regalo non è ancora pronto</h1>
+    <p>Si apre il <b id="cd-date"></b>. Torna qui allora: la ricetta ti aspetta.</p>
+    <div class="cd" id="cd" aria-live="off">
+      <div><b id="cd-d">0</b><span>giorni</span></div><div><b id="cd-h">0</b><span>ore</span></div>
+      <div><b id="cd-m">0</b><span>minuti</span></div><div><b id="cd-s">0</b><span>secondi</span></div>
+    </div>
+  </section>
+
+  <section id="v-benvenuto" class="view" hidden>
+    <p class="eyebrow">Secret Santa delle ricette</p>
+    <h1>Ciao <span id="bv-nome"></span>, sei stat<span id="bv-o">o/a</span> selezionat<span id="bv-o2">o/a</span> per il Secret Santa delle ricette!</h1>
+    <p>Un altro partecipante ti regalerà una ricetta da cucinare a Natale, scritta apposta per te. E tu farai lo stesso per qualcun altro.</p>
+    <ol class="steps">
+      <li><b>Dicci cosa non puoi mangiare</b><span>Ti chiediamo allergie e intolleranze, così nessuna ricetta ti creerà problemi.</span></li>
+      <li><b>Scrivi una ricetta</b><span>Ti abbineremo a una persona a sorte. Vedrai le sue allergie e scriverai una ricetta per lei.</span></li>
+      <li><b>Scarta il tuo regalo a Natale</b><span>Il giorno stabilito riceverai un link: scarta il pacco e scopri la ricetta pensata per te.</span></li>
+    </ol>
+    <p class="small">Chi ti scrive la ricetta resta un segreto fino alla fine. Ci vogliono pochi minuti.</p>
+    <button type="button" class="btn" id="bv-go">Iniziamo</button>
+  </section>
+
+  <section id="v-allergie" class="view" hidden>
+    <p class="eyebrow">Fase 1 · Allergie</p>
+    <h1>Ciao <span id="al-nome"></span>, c'è qualcosa che non puoi mangiare?</h1>
+    <p>Chi scriverà la tua ricetta saprà solo questo, non da chi arriva.</p>
+    <p class="note" id="al-closed" hidden>La raccolta è chiusa: puoi solo rivedere ciò che hai inserito.</p>
+    <form id="f-allergie" novalidate>
+      <label for="al-text">Allergie e intolleranze</label>
+      <textarea id="al-text" rows="4" maxlength="5000" placeholder="Es. lattosio, frutta secca, glutine"></textarea>
+      <label class="check"><input type="checkbox" id="al-none"> Nessuna allergia o intolleranza</label>
+      <p class="field-err" id="al-err" role="alert" hidden></p>
+      <button type="submit" class="btn" id="al-btn">Salva</button>
+      <p class="ok" id="al-ok" role="status" hidden></p>
+    </form>
+  </section>
+
+  <section id="v-ricetta" class="view" hidden>
+    <p class="eyebrow">Fase 2 · La tua ricetta</p>
+    <h1>Scrivi una ricetta per la persona che ti è capitata</h1>
+    <p class="recipient" id="ri-name" hidden></p>
+    <div class="alert"><span>Attenzione: allergie e intolleranze</span><b id="ri-all"></b></div>
+    <p class="note" id="ri-closed" hidden>La scrittura è chiusa: puoi solo rivedere la ricetta.</p>
+    <form id="f-ricetta" novalidate>
+      <label for="ri-titolo">Titolo della ricetta</label>
+      <input type="text" id="ri-titolo" maxlength="200" placeholder="Es. Panettone al cioccolato">
+      <label for="ri-ingr">Ingredienti</label>
+      <textarea id="ri-ingr" rows="5" maxlength="5000" placeholder="Uno per riga"></textarea>
+      <label for="ri-proc">Procedimento</label>
+      <textarea id="ri-proc" rows="6" maxlength="5000" placeholder="Passo dopo passo"></textarea>
+      <label for="ri-auguri">Messaggio di auguri <small>(facoltativo)</small></label>
+      <textarea id="ri-auguri" rows="2" maxlength="1000"></textarea>
+      <p class="field-err" id="ri-err" role="alert" hidden></p>
+      <button type="submit" class="btn" id="ri-btn">Salva la ricetta</button>
+      <p class="ok" id="ri-ok" role="status" hidden></p>
+    </form>
+  </section>
+
+  <section id="v-regalo" class="view center" hidden>
+    <div id="gift-closed" class="center">
+      <h1>Hai un regalo<span id="rg-nome"></span>!</h1>
+      <p>Qualcuno ha scritto una ricetta solo per te.</p>
+      <button type="button" class="gift" id="gift-btn" aria-hidden="true" tabindex="-1">
+        <svg viewBox="0 0 220 220" aria-hidden="true">
+          <g class="lid"><rect x="20" y="76" width="180" height="36" rx="6" fill="#8F2A38"/><rect x="98" y="76" width="24" height="36" fill="#E3BE6A"/>
+            <path d="M110 76C90 40 56 36 56 58c0 18 30 18 54 18z" fill="#E3BE6A"/><path d="M110 76c20-36 54-40 54-18 0 18-30 18-54 18z" fill="#C9A24B"/><circle cx="110" cy="76" r="9" fill="#E3BE6A"/></g>
+          <rect x="30" y="112" width="160" height="92" fill="#7A1F2B"/><rect x="98" y="112" width="24" height="92" fill="#E3BE6A"/>
+        </svg>
+      </button>
+      <button type="button" class="btn" id="gift-btn2">Scarta il regalo</button>
+    </div>
+    <article id="gift-open" class="recipe" hidden>
+      <p class="eyebrow">La tua ricetta di Natale</p>
+      <h1 id="rg-titolo"></h1>
+      <div class="card"><h2>Ingredienti</h2><p id="rg-ingr" class="pre"></p></div>
+      <div class="card"><h2>Procedimento</h2><p id="rg-proc" class="pre"></p></div>
+      <div class="auguri" id="rg-auguri" hidden></div>
+      <button type="button" class="btn no-print" id="rg-print">Stampa o salva in PDF</button>
+    </article>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

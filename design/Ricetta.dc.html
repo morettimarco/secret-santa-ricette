@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Ricetta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:1080px;box-sizing:border-box;background:#FBF5E9;color:#2B1A17;font-family:Inter,sans-serif;display:flex;flex-direction:column">
+<div style="background:#1F4D3A;padding:18px 24px;color:#FBF5E9;display:flex;align-items:center;gap:10px;font-family:Inter,sans-serif;font-size:15px;font-weight:600;letter-spacing:.02em">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E3BE6A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>
+Secret Santa Ricette
+</div>
+<div style="padding:32px 24px;display:flex;flex-direction:column;gap:20px;flex:1">
+<div style="font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7A5A12">Fase 2 · La tua ricetta</div>
+<h1 style="margin:0;font-family:Fraunces,serif;font-weight:700;font-size:30px;line-height:1.15;color:#7A1F2B">Scrivi una ricetta per la persona che ti è capitata</h1>
+<div style="background:#fff;border:2px solid #7A1F2B;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+<div style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7A1F2B">Attenzione: allergie e intolleranze</div>
+<div style="font-size:18px;font-weight:600">Lattosio, frutta secca</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="t" style="font-size:14px;font-weight:600;color:#2B1A17">Titolo della ricetta</label><input id="t" type="text" style="width:100%;box-sizing:border-box;border:1.5px solid #CDBB98;border-radius:10px;padding:13px 14px;font:16px/1.4 Inter,sans-serif;color:#2B1A17;background:#fff" placeholder="Es. Panettone al cioccolato"></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="i" style="font-size:14px;font-weight:600;color:#2B1A17">Ingredienti</label><textarea id="i" rows="4" style="width:100%;box-sizing:border-box;border:1.5px solid #CDBB98;border-radius:10px;padding:13px 14px;font:16px/1.4 Inter,sans-serif;color:#2B1A17;background:#fff;resize:none" placeholder="Uno per riga"></textarea></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="p" style="font-size:14px;font-weight:600;color:#2B1A17">Procedimento</label><textarea id="p" rows="5" style="width:100%;box-sizing:border-box;border:1.5px solid #CDBB98;border-radius:10px;padding:13px 14px;font:16px/1.4 Inter,sans-serif;color:#2B1A17;background:#fff;resize:none" placeholder="Passo dopo passo"></textarea></div>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="m" style="font-size:14px;font-weight:600;color:#2B1A17">Messaggio di auguri <span style="font-weight:400;color:#5B4A43">(facoltativo)</span></label><textarea id="m" rows="2" style="width:100%;box-sizing:border-box;border:1.5px solid #CDBB98;border-radius:10px;padding:13px 14px;font:16px/1.4 Inter,sans-serif;color:#2B1A17;background:#fff;resize:none"></textarea></div>
+<button style="min-height:52px;border:0;border-radius:12px;background:#7A1F2B;color:#FBF5E9;font:600 17px Inter,sans-serif;cursor:pointer">Salva la ricetta</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

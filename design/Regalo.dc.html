@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Regalo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:390px;height:1000px;box-sizing:border-box;background:#FBF5E9;color:#2B1A17;font-family:Inter,sans-serif;display:flex;flex-direction:column">
+<div style="background:#1F4D3A;padding:18px 24px;color:#FBF5E9;display:flex;align-items:center;gap:10px;font-family:Inter,sans-serif;font-size:15px;font-weight:600;letter-spacing:.02em">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E3BE6A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>
+Secret Santa Ricette
+</div>
+<sc-if value="{{ closed }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:32px 24px;text-align:center">
+<h1 style="margin:0;font-family:Fraunces,serif;font-weight:700;font-size:30px;line-height:1.15;color:#7A1F2B">Hai un regalo!</h1>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#5B4A43">Qualcuno ha scritto una ricetta solo per te.</p>
+<svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Pacco regalo">
+<rect x="30" y="100" width="160" height="104" rx="6" fill="#7A1F2B"/>
+<rect x="20" y="76" width="180" height="36" rx="6" fill="#8F2A38"/>
+<rect x="98" y="76" width="24" height="128" fill="#E3BE6A"/>
+<path d="M110 76C90 40 56 36 56 58c0 18 30 18 54 18z" fill="#E3BE6A"/>
+<path d="M110 76c20-36 54-40 54-18 0 18-30 18-54 18z" fill="#C9A24B"/>
+<circle cx="110" cy="76" r="9" fill="#E3BE6A"/>
+</svg>
+<button onClick="{{ open }}" style="min-height:52px;border:0;border-radius:12px;background:#7A1F2B;color:#FBF5E9;font:600 17px Inter,sans-serif;cursor:pointer;padding:0 32px">Scarta il regalo</button>
+</div>
+</sc-if>
+<sc-if value="{{ opened }}" hint-placeholder-val="{{ false }}">
+<div style="padding:32px 24px;display:flex;flex-direction:column;gap:20px;flex:1">
+<div style="font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7A5A12">La tua ricetta di Natale</div>
+<h1 style="margin:0;font-family:Fraunces,serif;font-weight:700;font-size:30px;line-height:1.15;color:#7A1F2B">Panettone al cioccolato</h1>
+<div style="background:#fff;border-radius:14px;border:1.5px solid #CDBB98;padding:18px;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font:700 20px Fraunces,serif;color:#1F4D3A">Ingredienti</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#5B4A43;white-space:pre-line">500 g farina
+150 g burro
+120 g zucchero
+100 g cioccolato fondente
+3 uova</p>
+</div>
+<div style="background:#fff;border-radius:14px;border:1.5px solid #CDBB98;padding:18px;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font:700 20px Fraunces,serif;color:#1F4D3A">Procedimento</h2>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#5B4A43">Impasta farina, uova e zucchero, poi incorpora il burro a pezzetti. Lascia lievitare due ore, aggiungi il cioccolato e cuoci a 180 °C per 45 minuti.</p>
+</div>
+<div style="background:#F3E6C4;border-radius:14px;padding:18px;font:italic 600 18px/1.4 Fraunces,serif;color:#5C1520">Buon Natale! Con affetto, il tuo Secret Santa.</div>
+<button onClick="{{ print }}" style="min-height:52px;border:0;border-radius:12px;background:#7A1F2B;color:#FBF5E9;font:600 17px Inter,sans-serif;cursor:pointer">Stampa o salva in PDF</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+state = { opened: false };
+renderVals() { return { opened: this.state.opened, closed: !this.state.opened, open: () => this.setState({ opened: true }), print: () => window.print() }; }
+}
+</script>
+</body>
+</html>
