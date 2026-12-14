@@ -14,7 +14,7 @@ design/     riferimento visivo delle schermate         → non pubblicato
 2. **Estensioni → Apps Script**. Cancella il contenuto di `Codice.gs` e incolla `backend/Code.gs`.
 3. **Impostazioni progetto (⚙️) → spunta "Mostra file manifest appsscript.json nell'editor"**. Apri `appsscript.json` e sostituiscilo con `backend/appsscript.json` (imposta il fuso `Europe/Rome`, usato per `DELIVERY_DATE`). Salva.
 4. Ricarica lo Sheet: compare il menu **🎄 Secret Santa**. Esegui **0. Crea/Ripara fogli (setup)** e concedi le autorizzazioni (Gmail, Fogli, trigger). Se Google avvisa che l'app non è verificata: *Avanzate → Vai a … (non sicuro)*: è il tuo script.
-5. Nel foglio `Config` imposta `SENDER_NAME`, `DELIVERY_DATE` (testo, formato `2026-12-25 09:00`, ora italiana), `SHOW_RECIPIENT_NAME` (`TRUE`/`FALSE`) e, se lo usi, `SENDER_ALIAS` (deve essere un alias "Invia come" già verificato in Gmail, altrimenti si usa l'indirizzo principale). `FRONTEND_URL` lo compili al passo 3.
+5. Nel foglio `Config` imposta `SENDER_NAME`, `DELIVERY_DATE` (testo, formato `2026-12-25 09:00`, ora italiana), e, se lo usi, `SENDER_ALIAS` (deve essere un alias "Invia come" già verificato in Gmail, altrimenti si usa l'indirizzo principale). `FRONTEND_URL` lo compili al passo 3.
 6. Nel foglio `Partecipanti` compila **solo** `Nome`, `Cognome`, `Email` (colonne B–D) e, se vuoi, `Sesso` (colonna Q: `M` o `F`, serve a scrivere "selezionato/a"). Gli `ID` li assegna lo script.
 
 ## 2. Distribuisci la Web App

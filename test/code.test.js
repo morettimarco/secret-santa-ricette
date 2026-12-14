@@ -26,7 +26,6 @@ test('setupSheet crea Config e intestazioni', () => {
   const env = createEnv(); env.g.setupSheet();
   const cfg = env.g.getConfig_();
   assert.equal(cfg.CURRENT_PHASE, 0);
-  assert.equal(cfg.SHOW_RECIPIENT_NAME, false);
   assert.equal(cfg.DELIVERY_DATE, '2026-12-25 09:00');
   assert.equal(env.part().getRange(1, 17).getValue(), 'Sesso');
 });
@@ -165,9 +164,9 @@ test('API ricetta: allergie del destinatario, nome solo se configurato', () => {
   assert.equal(d.destinatarioAllergie, 'Allergie di ' + dest.Nome);
   assert.equal('destinatarioNome' in d, false);
   assert.equal(d.faseAttiva, true);
-  env.g.setConfig_('SHOW_RECIPIENT_NAME', true); // checkbox booleana
-  d = env.get({ mode: 'ricetta', token: me.Token_Ricetta });
-  assert.equal(d.destinatarioNome, dest.Nome + ' ' + dest.Cognome);
+  // anonimato: nessun nome/cognome del destinatario in tutta la risposta
+  assert.equal(JSON.stringify(d).includes(dest.Cognome), false);
+  assert.equal(JSON.stringify(d).includes(dest.Nome + ' '), false);
   // allergie vuote
   env.part().set(dest.ID + 1, 6, '');
   assert.equal(env.get({ mode: 'ricetta', token: me.Token_Ricetta }).destinatarioAllergie, 'Nessuna allergia segnalata');
@@ -199,6 +198,10 @@ test('API regalo: bloccato prima della data, aperto dopo, ricetta mancante', () 
   assert.equal(d.nomeDestinatario, lucky.Nome);
   const author = rows.find((r) => r.Destinatario_ID === lucky.ID);
   assert.equal(d.ricetta.titolo, 'Ricetta di ' + author.Nome);
+  // anonimato: la risposta non contiene dati dell'autore (solo il titolo ne cita il nome nei dati di test)
+  assert.deepEqual(Object.keys(d.ricetta).sort(), ['auguri', 'ingredienti', 'procedimento', 'titolo']);
+  assert.equal(JSON.stringify(d).includes(author.Cognome), false);
+  assert.equal(JSON.stringify(d).includes(author.Email), false);
   assert.match(env.get({ mode: 'regalo', token: victim.Token_Regalo }).error, /non è ancora arrivata/);
   // data passata senza fase 3: si apre comunque
   env.g.setConfig_('CURRENT_PHASE', 2); env.g.setConfig_('DELIVERY_DATE', '2020-01-01 00:00');
@@ -274,11 +277,9 @@ test('promemoria: solo a chi non ha risposto, nella fase corrente', () => {
 
 test('Config: booleani e fase letti come stringa o tipo nativo', () => {
   const env = fresh(2);
-  env.g.setConfig_('SHOW_RECIPIENT_NAME', 'true'); env.g.setConfig_('CURRENT_PHASE', '2');
-  let c = env.g.getConfig_();
-  assert.equal(c.SHOW_RECIPIENT_NAME, true); assert.equal(c.CURRENT_PHASE, 2);
-  env.g.setConfig_('SHOW_RECIPIENT_NAME', false);
-  c = env.g.getConfig_(); assert.equal(c.SHOW_RECIPIENT_NAME, false);
+  env.g.setConfig_('CURRENT_PHASE', '2');
+  const c = env.g.getConfig_();
+  assert.equal(c.CURRENT_PHASE, 2);
   assert.equal(env.g.isTrue_('TRUE'), true); assert.equal(env.g.isTrue_(true), true); assert.equal(env.g.isTrue_('FALSE'), false);
   // DELIVERY_DATE come Date (cella formattata come data)
   const d = new Date(2026, 11, 25, 9, 0);

@@ -30,7 +30,6 @@ function setupSheet() {
       ['SENDER_NAME', 'Secret Santa Ricette 🎄'],
       ['SENDER_ALIAS', ''],
       ['DELIVERY_DATE', '2026-12-25 09:00'],
-      ['SHOW_RECIPIENT_NAME', 'FALSE'],
       ['CURRENT_PHASE', 0]
     ]);
     cfg.getRange('B5').setNumberFormat('@'); // mantiene la data come testo
@@ -49,7 +48,6 @@ function getConfig_() {
   var c = {};
   rows.forEach(function (r) { if (r[0]) c[String(r[0]).trim()] = r[1]; });
   c.CURRENT_PHASE = Number(c.CURRENT_PHASE) || 0;
-  c.SHOW_RECIPIENT_NAME = String(c.SHOW_RECIPIENT_NAME).toUpperCase() === 'TRUE';
   return c;
 }
 function setConfig_(key, value) {
@@ -281,7 +279,7 @@ function doGet(e) {
       var out = { ok: true, destinatarioAllergie: String(dest.Allergie || '').trim() || 'Nessuna allergia segnalata',
         ricetta: { titolo: me.Titolo_Ricetta, ingredienti: me.Ingredienti, procedimento: me.Procedimento, auguri: me.Messaggio_Auguri },
         giaInviato: isTrue_(me.Ricetta_Inviata), faseAttiva: cfg.CURRENT_PHASE === 2 };
-      if (cfg.SHOW_RECIPIENT_NAME) out.destinatarioNome = dest.Nome + ' ' + dest.Cognome;
+      // Anonimato: mai nome/cognome del destinatario a chi scrive, né dell'autore a chi riceve.
       return json_(out);
     }
     if (q.mode === 'regalo') {

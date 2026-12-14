@@ -59,7 +59,6 @@
   /* --- Ricetta --- */
   function initRicetta(d) {
     $('ri-all').textContent = d.destinatarioAllergie;
-    if (d.destinatarioNome) { $('ri-name').textContent = 'La tua ricetta è per: ' + d.destinatarioNome; $('ri-name').hidden = false; }
     var r = d.ricetta || {};
     $('ri-titolo').value = r.titolo || ''; $('ri-ingr').value = r.ingredienti || '';
     $('ri-proc').value = r.procedimento || ''; $('ri-auguri').value = r.auguri || '';

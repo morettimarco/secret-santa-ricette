@@ -43,7 +43,7 @@ S.fase1.post({ action: 'saveAllergie', token: S.fase1.part().rows()[1].Token_All
 S.anonimo = quiet(createEnv().seed(people(5), { FRONTEND_URL: FRONT, DELIVERY_DATE: '2026-12-25 09:00' }));
 toPhase2(S.anonimo, ['Lattosio, frutta secca', 'Nessuna', 'Glutine']);
 
-S.conNome = quiet(createEnv().seed(people(4), { FRONTEND_URL: FRONT, SHOW_RECIPIENT_NAME: 'TRUE' }));
+S.conNome = quiet(createEnv().seed(people(4), { FRONTEND_URL: FRONT }));
 toPhase2(S.conNome, ['Crostacei']);
 S.conNome.part().rows().forEach((r) => S.conNome.part().set(r.ID + 1, 6, '')); // nessuna allergia segnalata
 
@@ -99,7 +99,7 @@ function links() {
     ['Allergie già inviate (M)', 'allergie', r(S.fase1)[1].Token_Allergie],
     ['Allergie, fase chiusa (sola lettura)', 'allergie', r(S.anonimo)[0].Token_Allergie],
     ['Ricetta, destinatario anonimo', 'ricetta', r(S.anonimo)[0].Token_Ricetta],
-    ['Ricetta, con nome e senza allergie', 'ricetta', r(S.conNome)[0].Token_Ricetta],
+    ['Ricetta, senza allergie', 'ricetta', r(S.conNome)[0].Token_Ricetta],
     ['Ricetta, fase chiusa (sola lettura)', 'ricetta', r(S.natale)[1].Token_Ricetta],
     ['Regalo bloccato fino al 25/12 (countdown)', 'regalo', r(S.anonimo)[0].Token_Regalo],
     ['Regalo che si apre tra ~2 minuti', 'regalo', r(S.countdown)[0].Token_Regalo],
