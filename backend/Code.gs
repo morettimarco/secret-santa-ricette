@@ -17,6 +17,8 @@ function onOpen() {
     .addItem('3. Programma Trigger Invio Regali (Fase 3)', 'fase3')
     .addItem('Invia Regali Ora (Test / Invio Manuale)', 'inviaRegaliOra')
     .addItem('Invia Promemoria a chi non ha risposto', 'inviaPromemoria')
+    .addSeparator()
+    .addItem('Reset: azzera token, abbinamenti e ricette', 'resetTutto')
     .addToUi();
 }
 
@@ -216,6 +218,19 @@ function deleteGiftTriggers_() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === GIFT_HANDLER) ScriptApp.deleteTrigger(t);
   });
+}
+/** Riporta il gioco alla Fase 0 mantenendo i partecipanti (Nome, Cognome, Email, Sesso). */
+function resetTutto() {
+  var sh = SpreadsheetApp.getActive().getSheetByName('Partecipanti');
+  var last = sh ? sh.getLastRow() : 0;
+  var r = ui_().alert('Reset completo: verranno cancellati token, allergie, abbinamenti, ricette e stato degli invii (colonne E-P di ' + Math.max(0, last - 1) + ' righe), ' +
+    'il trigger dei regali e la fase tornerà a 0. Nome, Cognome, Email e Sesso restano.\n\n' +
+    'I link già inviati smetteranno di funzionare e le email partite non si possono richiamare. Confermi?', ui_().ButtonSet.YES_NO);
+  if (r !== ui_().Button.YES) return;
+  if (last >= 2) sh.getRange(2, 5, last - 1, 12).clearContent(); // E..P
+  deleteGiftTriggers_();
+  setConfig_('CURRENT_PHASE', 0);
+  ui_().alert('Reset fatto. Fase 0: puoi modificare i partecipanti e ripartire dalla Fase 1.');
 }
 function inviaRegaliOra() {
   var miss = ricetteMancanti_(readAll_());

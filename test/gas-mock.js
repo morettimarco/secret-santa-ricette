@@ -47,6 +47,7 @@ class Range {
     for (let i = 0; i < this.nr; i++) { const row = []; for (let j = 0; j < this.nc; j++) row.push(this.sh.get(this.r + i, this.c + j)); out.push(row); }
     return out;
   }
+  clearContent() { for (let i = 0; i < this.nr; i++) for (let j = 0; j < this.nc; j++) this.sh.set(this.r + i, this.c + j, ''); return this; }
   getValue() { return this.sh.get(this.r, this.c); }
   setValues(vals) {
     // come Apps Script: le dimensioni dei dati devono coincidere con il range

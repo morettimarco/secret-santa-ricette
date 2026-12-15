@@ -286,3 +286,30 @@ test('Config: booleani e fase letti come stringa o tipo nativo', () => {
   assert.equal(env.g.parseDate_(d), d);
   assert.throws(() => env.g.parseDate_('25/12/2026'));
 });
+
+test('reset: azzera E-P, trigger e fase; mantiene partecipanti e chiede conferma', () => {
+  const env = fresh(3, { DELIVERY_DATE: '2099-12-25 09:00' });
+  runToPhase2(env); writeAll(env);
+  env.g.fase3();
+  assert.equal(env.triggers.length, 1);
+  const before = env.part().rows();
+  const oldToken = before[0].Token_Ricetta;
+  // risposta NO: non cambia nulla
+  env.state.uiAnswer = 'NO'; env.g.resetTutto();
+  assert.equal(env.part().rows()[0].Token_Ricetta, oldToken);
+  assert.equal(env.triggers.length, 1);
+  // risposta SI
+  env.state.uiAnswer = 'YES'; env.g.resetTutto();
+  const after = env.part().rows();
+  after.forEach((r, i) => {
+    assert.equal(r.Nome, before[i].Nome); assert.equal(r.Email, before[i].Email); assert.equal(r.ID, before[i].ID);
+    ['Token_Allergie','Allergie','Allergie_Inviate','Destinatario_ID','Token_Ricetta','Titolo_Ricetta','Ingredienti',
+     'Procedimento','Messaggio_Auguri','Ricetta_Inviata','Token_Regalo','Regalo_Inviato'].forEach((k) => assert.equal(r[k], '', k));
+  });
+  assert.equal(env.triggers.length, 0);
+  assert.equal(env.g.getConfig_().CURRENT_PHASE, 0);
+  assert.equal(env.get({ mode: 'ricetta', token: oldToken }).ok, false);
+  // si può ripartire
+  env.outbox.length = 0; env.g.fase1();
+  assert.equal(env.outbox.length, 3);
+});

@@ -57,7 +57,7 @@ Usa 3–4 indirizzi tuoi (anche alias `tuonome+1@gmail.com`):
 3. Imposta `DELIVERY_DATE` a 5 minuti da ora ed esegui la Fase 3: il link del regalo mostra il conto alla rovescia, poi arriva l'email e il pacco si apre. In Apps Script → *Trigger* il trigger sparisce dopo l'invio, in *Esecuzioni* compare `inviaRegaliProgrammati`.
 4. Stampa la ricetta (o salva in PDF) dal telefono.
 
-Per ripartire: svuota le colonne E–P di `Partecipanti` e rimetti `CURRENT_PHASE` a `0`.
+Per ripartire usa il menu **🎄 Secret Santa → Reset: azzera token, abbinamenti e ricette**: cancella le colonne E–P di `Partecipanti`, elimina il trigger dei regali e rimette `CURRENT_PHASE` a `0`. Nome, Cognome, Email e Sesso restano; i link già inviati smettono di funzionare.
 
 ## Sviluppo locale
 Servono solo Node 18+ (nessuna dipendenza).
