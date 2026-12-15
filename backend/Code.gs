@@ -138,7 +138,7 @@ function fase1() {
     if (p.Token_Allergie) return;
     p.Token_Allergie = Utilities.getUuid();
     // Il token si scrive solo se l'email parte: così un invio fallito viene ritentato al prossimo lancio.
-    if (trySend_(cfg, p, 'Secret Santa: dicci le tue allergie', allergieMail_(cfg, p), fails)) {
+    if (trySend_(cfg, p, 'Secret Santa: cosa non puoi o non vuoi mangiare', allergieMail_(cfg, p), fails)) {
       writeFields_(p._row, { Token_Allergie: p.Token_Allergie, Allergie_Inviate: false });
       n++;
     }
@@ -148,7 +148,8 @@ function fase1() {
 }
 function allergieMail_(cfg, p) {
   return '<h2 style="color:#7A1F2B;margin-top:0">Ciao ' + esc_(p.Nome) + '!</h2>' +
-    '<p>Parte il Secret Santa delle ricette. Ognuno scriverà una ricetta per un altro partecipante. Prima ci serve sapere se hai <b>allergie o intolleranze</b>.</p>' +
+    '<p>Parte il Secret Santa delle ricette del <b>VTO AntiTruffe di Roma e Milano</b>. Ognuno scriverà una ricetta per un altro collega e ci scambieremo le ricette <b>lunedì 21 dicembre</b>, durante il meeting di auguri.</p>' +
+    '<p>Prima ci serve sapere quali sono i <b>cibi che non puoi o non vuoi mangiare</b>.</p>' +
     btn_(link_(cfg, 'allergie', p.Token_Allergie), 'Indica le mie allergie');
 }
 
@@ -196,7 +197,7 @@ function fase2() {
 }
 function ricettaMail_(cfg, p) {
   return '<h2 style="color:#7A1F2B;margin-top:0">Ciao ' + esc_(p.Nome) + '!</h2>' +
-    '<p>Sono stati fatti gli abbinamenti. Apri il link per scoprire le allergie della persona che ti è capitata e scrivere la tua <b>ricetta</b>.</p>' +
+    '<p>Sono stati fatti gli abbinamenti. Apri il link per scoprire i cibi che la persona che ti è capitata non può o non vuole mangiare e scrivere la tua <b>ricetta</b>.</p>' +
     btn_(link_(cfg, 'ricetta', p.Token_Ricetta), 'Scrivi la ricetta');
 }
 
@@ -262,7 +263,7 @@ function inviaPromemoria() {
   if (ph !== 1 && ph !== 2) return ui_().alert('I promemoria servono solo in Fase 1 o 2.');
   readAll_().forEach(function (p) {
     if (ph === 1 && !isTrue_(p.Allergie_Inviate) && p.Token_Allergie) {
-      if (trySend_(cfg, p, 'Promemoria: le tue allergie', allergieMail_(cfg, p), fails)) n++;
+      if (trySend_(cfg, p, 'Promemoria: cosa non puoi o non vuoi mangiare', allergieMail_(cfg, p), fails)) n++;
     } else if (ph === 2 && !isTrue_(p.Ricetta_Inviata) && p.Token_Ricetta) {
       if (trySend_(cfg, p, 'Promemoria: la tua ricetta', ricettaMail_(cfg, p), fails)) n++;
     }
@@ -292,7 +293,7 @@ function doGet(e) {
       var me = findBy_('Token_Ricetta', q.token); if (!me) return json_(BAD);
       var dest = readAll_().filter(function (x) { return String(x.ID) === String(me.Destinatario_ID); })[0];
       if (!dest) return json_(BAD);
-      var out = { ok: true, destinatarioAllergie: String(dest.Allergie || '').trim() || 'Nessuna allergia segnalata',
+      var out = { ok: true, destinatarioAllergie: String(dest.Allergie || '').trim() || 'Nessun cibo da evitare segnalato',
         ricetta: { titolo: me.Titolo_Ricetta, ingredienti: me.Ingredienti, procedimento: me.Procedimento, auguri: me.Messaggio_Auguri },
         giaInviato: isTrue_(me.Ricetta_Inviata), faseAttiva: cfg.CURRENT_PHASE === 2 };
       // Anonimato: mai nome/cognome del destinatario a chi scrive, né dell'autore a chi riceve.

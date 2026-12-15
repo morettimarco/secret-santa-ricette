@@ -36,25 +36,25 @@
   <section id="v-benvenuto" class="view" hidden>
     <p class="eyebrow">Secret Santa delle ricette</p>
     <h1>Ciao <span id="bv-nome"></span>, sei stat<span id="bv-o">o/a</span> selezionat<span id="bv-o2">o/a</span> per il Secret Santa delle ricette!</h1>
-    <p>Un altro partecipante ti regalerà una ricetta da cucinare a Natale, scritta apposta per te. E tu farai lo stesso per qualcun altro.</p>
+    <p>Questo è il Secret Santa delle ricette del <b>VTO AntiTruffe di Roma e Milano</b>: un altro collega scriverà una ricetta apposta per te, e tu farai lo stesso per qualcun altro. Ci scambieremo le ricette <b>lunedì 21 dicembre</b>, durante il meeting di auguri.</p>
     <ol class="steps">
-      <li><b>Dicci cosa non puoi mangiare</b><span>Ti chiediamo allergie e intolleranze, così nessuna ricetta ti creerà problemi.</span></li>
-      <li><b>Scrivi una ricetta</b><span>Ti abbineremo a una persona a sorte. Vedrai le sue allergie e scriverai una ricetta per lei.</span></li>
-      <li><b>Scarta il tuo regalo a Natale</b><span>Il giorno stabilito riceverai un link: scarta il pacco e scopri la ricetta pensata per te.</span></li>
+      <li><b>Dicci cosa non puoi o non vuoi mangiare</b><span>Ci servono i cibi che non puoi o non vuoi mangiare, così la ricetta che riceverai sarà di tuo gusto.</span></li>
+      <li><b>Scrivi una ricetta</b><span>Ti abbineremo a una persona a sorte. Vedrai i cibi che non può o non vuole mangiare e scriverai una ricetta per lei o per lui.</span></li>
+      <li><b>Scarta il tuo regalo</b><span>Il giorno del meeting riceverai un link: scarta il pacco e scopri la ricetta pensata per te.</span></li>
     </ol>
     <p class="small">Chi ti scrive la ricetta resta un segreto fino alla fine. Ci vogliono pochi minuti.</p>
     <button type="button" class="btn" id="bv-go">Iniziamo</button>
   </section>
 
   <section id="v-allergie" class="view" hidden>
-    <p class="eyebrow">Fase 1 · Allergie</p>
-    <h1>Ciao <span id="al-nome"></span>, c'è qualcosa che non puoi mangiare?</h1>
+    <p class="eyebrow">Fase 1 · Cosa non mangi</p>
+    <h1>Ciao <span id="al-nome"></span>, c'è qualcosa che non puoi o non vuoi mangiare?</h1>
     <p>Chi scriverà la tua ricetta saprà solo questo, non da chi arriva.</p>
     <p class="note" id="al-closed" hidden>La raccolta è chiusa: puoi solo rivedere ciò che hai inserito.</p>
     <form id="f-allergie" novalidate>
-      <label for="al-text">Allergie e intolleranze</label>
-      <textarea id="al-text" rows="4" maxlength="5000" placeholder="Es. lattosio, frutta secca, glutine"></textarea>
-      <label class="check"><input type="checkbox" id="al-none"> Nessuna allergia o intolleranza</label>
+      <label for="al-text">Cibi che non puoi o non vuoi mangiare</label>
+      <textarea id="al-text" rows="4" maxlength="5000" placeholder="Es. frutta secca, coriandolo, carne"></textarea>
+      <label class="check"><input type="checkbox" id="al-none"> Nessun cibo da evitare</label>
       <p class="field-err" id="al-err" role="alert" hidden></p>
       <button type="submit" class="btn" id="al-btn">Salva</button>
       <p class="ok" id="al-ok" role="status" hidden></p>
@@ -64,7 +64,7 @@
   <section id="v-ricetta" class="view" hidden>
     <p class="eyebrow">Fase 2 · La tua ricetta</p>
     <h1>Scrivi una ricetta per la persona che ti è capitata</h1>
-    <div class="alert"><span>Attenzione: allergie e intolleranze</span><b id="ri-all"></b></div>
+    <div class="alert"><span>Cibi che non può o non vuole mangiare</span><b id="ri-all"></b></div>
     <p class="note" id="ri-closed" hidden>La scrittura è chiusa: puoi solo rivedere la ricetta.</p>
     <form id="f-ricetta" novalidate>
       <label for="ri-titolo">Titolo della ricetta</label>
@@ -74,7 +74,7 @@
       <label for="ri-proc">Procedimento</label>
       <textarea id="ri-proc" rows="6" maxlength="5000" placeholder="Passo dopo passo"></textarea>
       <label for="ri-auguri">Messaggio di auguri <small>(facoltativo)</small></label>
-      <textarea id="ri-auguri" rows="2" maxlength="1000"></textarea>
+      <textarea id="ri-auguri" rows="2" maxlength="1000" placeholder="Perché hai scelto questa ricetta"></textarea>
       <p class="field-err" id="ri-err" role="alert" hidden></p>
       <button type="submit" class="btn" id="ri-btn">Salva la ricetta</button>
       <p class="ok" id="ri-ok" role="status" hidden></p>

@@ -45,7 +45,7 @@
       e.preventDefault();
       var val = none.checked ? 'Nessuna' : txt.value.trim();
       $('al-ok').hidden = true;
-      if (!val) { $('al-err').textContent = 'Scrivi le tue allergie oppure spunta "Nessuna".'; $('al-err').hidden = false; return; }
+      if (!val) { $('al-err').textContent = 'Scrivi cosa non puoi o non vuoi mangiare oppure spunta "Nessun cibo da evitare".'; $('al-err').hidden = false; return; }
       $('al-err').hidden = true;
       setBusy($('al-btn'), true);
       api(null, { action: 'saveAllergie', token: token, allergie: val }).then(function (r) {

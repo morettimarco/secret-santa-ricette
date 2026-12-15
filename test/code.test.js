@@ -169,7 +169,7 @@ test('API ricetta: allergie del destinatario, nome solo se configurato', () => {
   assert.equal(JSON.stringify(d).includes(dest.Nome + ' '), false);
   // allergie vuote
   env.part().set(dest.ID + 1, 6, '');
-  assert.equal(env.get({ mode: 'ricetta', token: me.Token_Ricetta }).destinatarioAllergie, 'Nessuna allergia segnalata');
+  assert.equal(env.get({ mode: 'ricetta', token: me.Token_Ricetta }).destinatarioAllergie, 'Nessun cibo da evitare segnalato');
   // il token allergie non apre la ricetta
   assert.equal(env.get({ mode: 'ricetta', token: me.Token_Allergie }).ok, false);
   // salvataggio
@@ -266,7 +266,7 @@ test('promemoria: solo a chi non ha risposto, nella fase corrente', () => {
   env.post({ action: 'saveAllergie', token: rows[0].Token_Allergie, allergie: 'Nessuna' });
   env.outbox.length = 0; env.g.inviaPromemoria();
   assert.deepEqual(env.outbox.map((m) => m.to).sort(), ['user2@example.com', 'user3@example.com', 'user4@example.com']);
-  assert.ok(env.outbox.every((m) => m.subject.includes('allergie')));
+  assert.ok(env.outbox.every((m) => m.subject.includes('mangiare')));
   env.state.uiAnswer = 'YES'; env.g.fase2();
   env.post({ action: 'saveRicetta', token: env.part().rows()[1].Token_Ricetta, titolo: 'T', ingredienti: 'I', procedimento: 'P' });
   env.outbox.length = 0; env.g.inviaPromemoria();
