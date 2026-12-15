@@ -2,3 +2,7 @@
 node_modules/
 .clasp.json
 .claude/
+
+# Dati reali dei partecipanti: mai nel repo
+partecipanti-import.csv
+partecipanti*.csv
